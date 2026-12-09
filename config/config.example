@@ -1,0 +1,36 @@
+# msi-ambilight configuration
+# Every key is optional; the values below are the defaults.
+
+# Capture/update rate (1-60). 20 is smooth and inexpensive.
+fps = 20
+
+# Maximum keyboard brightness, percent (0-100).
+brightness = 70
+
+# Saturation boost. 1.0 = neutral, 1.25 = vivid.
+saturation = 1.25
+
+# Temporal smoothing, 0..0.95. Higher = softer but slower.
+smoothing = 0.70
+
+# Per-channel difference needed before a zone is re-sent (0-255).
+threshold = 3
+
+# Flip the zone order left <-> right.
+reverse = 0
+
+# Force vertical inversion (rarely needed).
+y_invert = 0
+
+# Monitor name (e.g. DP-1, eDP-1). Empty = first output.
+output =
+
+# hidraw device. Empty = auto-detect 1462:1601.
+device =
+
+# Colors painted when the daemon exits (i.e. when sync is toggled off).
+#   off                          -> backlight off
+#   FF0000                       -> one color for all zones
+#   FF0000 00FF00 0000FF FFFFFF  -> zones 1..4
+# Empty = leave the last synced colors on the keyboard.
+restore_colors =

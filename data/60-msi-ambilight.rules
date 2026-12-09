@@ -1,0 +1,7 @@
+# MSI MysticLight MS-1565 keyboard (1462:1601)
+# Allow the logged-in user to open the hidraw node without root.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="1601", TAG+="uaccess"
+
+# Systems without systemd-logind ignore TAG+="uaccess". Use this instead and
+# add your user to the input group (sudo usermod -aG input "$USER"):
+# SUBSYSTEM=="hidraw", ATTRS{idVendor}=="1462", ATTRS{idProduct}=="1601", MODE="0660", GROUP="input"

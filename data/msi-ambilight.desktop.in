@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=MSI Ambilight
+Comment=Sync the MSI MS-1565 keyboard RGB zones with the screen
+Exec=@EXEC@
+Icon=preferences-desktop-display
+Terminal=false
+Categories=Utility;Settings;
+Keywords=rgb;ambilight;msi;keyboard;screen;
+StartupNotify=false
