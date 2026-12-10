@@ -62,6 +62,8 @@ sudo apk add build-base wayland-dev pkgconf
 ```
 
 If you only want the core library, it builds without any Wayland headers.
+On Alpine, add `linux-headers` for the kernel UAPI headers used by the
+hidraw backend (`sudo apk add build-base linux-headers`).
 
 ## Build and test
 

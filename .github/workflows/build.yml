@@ -50,6 +50,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install dependencies
-        run: apk add --no-cache build-base
+        run: apk add --no-cache build-base linux-headers
       - name: Build without Wayland headers
         run: make core
