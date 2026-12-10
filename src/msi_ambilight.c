@@ -699,9 +699,9 @@ int msa_renderer_process(msa_renderer *renderer, const msa_frame *frame,
 
     width  = frame->width;
     height = frame->height;
-    if(width <= 0 || height <= 0 ||
-       frame->stride < (int)((size_t)width * 4) ||
-       width < MSA_ZONE_COUNT)
+    if(width <= 0 || height <= 0 || width < MSA_ZONE_COUNT ||
+       frame->stride < 0 ||
+       (size_t)frame->stride < (size_t)width * 4)
     {
         return -1;
     }
