@@ -12,15 +12,24 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential libwayland-dev
+          sudo apt-get install -y build-essential libwayland-dev pkg-config
       - name: Build
         run: make
-      - name: Smoke test
-        run: ./msi-ambilight --help
+      - name: Test
+        run: make test
+      - name: Install into staging
+        run: make install DESTDIR="$PWD/stage" PREFIX=/usr
+      - name: Check pkg-config files
+        run: |
+          export PKG_CONFIG_PATH="$PWD/stage/usr/lib/pkgconfig"
+          pkg-config --exists msi-ambilight
+          pkg-config --exists msi-ambilight-wayland
+          pkg-config --cflags --libs msi-ambilight
+          pkg-config --cflags --libs msi-ambilight-wayland
       - uses: actions/upload-artifact@v4
         with:
           name: msi-ambilight-linux-x86_64
-          path: msi-ambilight
+          path: build/msi-ambilight
           if-no-files-found: error
 
   musl:
@@ -29,8 +38,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install dependencies
-        run: apk add --no-cache build-base wayland-dev
+        run: apk add --no-cache build-base wayland-dev pkgconf
       - name: Build
         run: make
-      - name: Smoke test
-        run: ./msi-ambilight --help
+      - name: Test
+        run: make test
+
+  core-only:
+    runs-on: ubuntu-latest
+    container: alpine:edge
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: apk add --no-cache build-base
+      - name: Build without Wayland headers
+        run: make core

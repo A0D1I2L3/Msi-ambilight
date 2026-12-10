@@ -1,0 +1,11 @@
+prefix=@PREFIX@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: msi-ambilight
+Description: MSI MysticLight MS-1565 RGB control and screen-color sampling (core)
+Version: @VERSION@
+Libs: -L${libdir} -lmsi-ambilight
+Libs.private: -lm
+Cflags: -I${includedir}

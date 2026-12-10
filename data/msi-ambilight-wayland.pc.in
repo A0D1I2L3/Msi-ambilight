@@ -1,0 +1,12 @@
+prefix=@PREFIX@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: msi-ambilight-wayland
+Description: Optional wlr-screencopy frame source for msi-ambilight
+Version: @VERSION@
+Requires: msi-ambilight
+Requires.private: wayland-client
+Libs: -L${libdir} -lmsi-ambilight-wayland
+Cflags: -I${includedir}

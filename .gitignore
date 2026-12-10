@@ -1,2 +1,5 @@
-/msi-ambilight
+/build/
 *.o
+*.a
+*.so
+*.so.*

@@ -22,13 +22,13 @@ reverse = 0
 # Force vertical inversion (rarely needed).
 y_invert = 0
 
-# Monitor name (e.g. DP-1, eDP-1). Empty = first output.
+# Wayland output name (e.g. DP-1, eDP-1). Empty = first output.
 output =
 
 # hidraw device. Empty = auto-detect 1462:1601.
 device =
 
-# Colors painted when the daemon exits (i.e. when sync is toggled off).
+# Colors painted when the foreground/background instance exits.
 #   off                          -> backlight off
 #   FF0000                       -> one color for all zones
 #   FF0000 00FF00 0000FF FFFFFF  -> zones 1..4
