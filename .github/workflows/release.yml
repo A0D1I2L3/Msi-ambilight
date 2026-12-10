@@ -16,19 +16,18 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential libwayland-dev
-      - name: Build
-        run: make
+          sudo apt-get install -y build-essential libwayland-dev pkg-config
+      - name: Build and test
+        run: |
+          make
+          make test
       - name: Package
         run: |
           tag="${GITHUB_REF_NAME}"
           dir="msi-ambilight-${tag}-linux-x86_64"
-          mkdir -p "dist/${dir}"
-          install -m 755 msi-ambilight "dist/${dir}/"
-          install -m 755 scripts/msi-ambilight-toggle "dist/${dir}/"
+          make install DESTDIR="$PWD/dist/${dir}" PREFIX=/usr
           install -m 644 config/config.example "dist/${dir}/config.example"
           install -m 644 data/60-msi-ambilight.rules "dist/${dir}/"
-          install -m 644 README.md LICENSE "dist/${dir}/"
           tar -C dist -czf "${dir}.tar.gz" "${dir}"
       - name: Publish
         env:
@@ -36,5 +35,4 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" \
             "dist/msi-ambilight-${GITHUB_REF_NAME}-linux-x86_64.tar.gz" \
-            "dist/msi-ambilight-${GITHUB_REF_NAME}-linux-x86_64/msi-ambilight#msi-ambilight-linux-x86_64" \
             --title "$GITHUB_REF_NAME" --generate-notes
